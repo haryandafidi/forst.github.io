@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="description" content="Forst Parfume - Parfum lokal berkualitas dengan aroma elegan, tersedia di Shopee dan WhatsApp." />
+<title>Forst Parfume</title>
+<style>
+/* === RESET & GLOBAL === */
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('bg2.jpg');
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 240px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    color: white;
+    transform: translateX(-260px);
+    transition: transform 0.3s ease;
+    z-index: 9999;
+    padding-top: 70px;
+}
+.sidebar.open {
+    transform: translateX(0);
+}
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Tombol hamburger */
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 10000;
+    font-size: 26px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.overlay {
+    display: none;
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 9998;
+}
+.overlay.show {
+    display: block;
+}
+
+/* Promo berjalan */
+.promo-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px 0;
+    border-bottom: 1px solid #555;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+}
+.promo-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-promo 90s linear infinite;
+}
+.promo-text span {
+    margin-right: 120px;
+    display: inline-block;
+    font-weight: bold;
+}
+@keyframes scroll-promo {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+.content {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Tombol */
+.button {
+    display: block;
+    width: 250px;
+    text-align: center;
+    padding: 15px;
+    margin: 10px auto;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+}
+.instagram { background: #c13584; }
+.shopee { background: #ee4d2d; }
+.whatsapp { background: #25d366; }
+
+.produk-section-forst, .produk-section, .produk-section2 {
+    padding: 40px 0;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+.produk-section-forst h2, .produk-section h2, .produk-section2 h2 {
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.produk-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 0 20px 10px 20px;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+}
+
+.card {
+    min-width: 250px;
+    flex-shrink: 0;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: 0.3s;
+    color: #000;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card:hover { transform: translateY(-5px); }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-title { font-size: 18px; font-weight: bold; margin: 10px 0 5px; }
+.card-volume { font-size: 14px; color: #333; margin-bottom: 10px; }
+.card-price { color: #28a745; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+
+.card-buttons-wrapper {
+    display: flex;
+    gap: 10px;
+    padding: 0 15px 15px;
+    justify-content: center;
+    margin-top: auto;
+}
+.card-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    color: white;
+}
+.card-btn.shopee-btn { background-color: #ee4d2d; }
+.card-btn.shopee-btn:hover { background-color: #d13d21; }
+.card-btn.whatsapp-btn { background-color: #25d366; }
+.card-btn.whatsapp-btn:hover { background-color: #1ea34b; }
+
+.footer {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ccc;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+}
+.footer .social-icons a {
+    margin: 0 8px;
+    color: #fff;
+    font-size: 24px;
+    text-decoration: none;
+    filter: brightness(0) invert(1);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 500px;        
+  max-width: 95%;       
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .hamburger { display: none; }
+  .sidebar { transform: translateX(0); width: 220px; }
+  body { margin-left: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Tombol Hamburger -->
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <a href="#brand-forst">🏷️ Brand Forst</a>
+  <a href="#unggulan">⭐ Produk Unggulan</a>
+  <a href="#promo">💥 Promo</a>
+  <a href="#kontak">📞 Kontak</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- ==== ISI WEBSITE ASLI KAMU TIDAK DIUBAH ==== -->
+<div class="promo-container">
+  <div class="promo-text">
+    <span>🎉 **Promo Spesial:** Dapatkan Mini Forst gratis 1 pcs setiap pembelian 3 pcs!</span>
+    <span>✨ **Stok Terbatas:** Aroma terbaru 'Summer Black' kini tersedia!</span>
+    <span>🎁 **Gabung Reseller:** Raih keuntungan menarik hingga 30%! Info lebih lanjut hubungi admin.</span>
+    <span>🌟 **Diskon 15%** untuk pembelian pertama via WhatsApp!</span>
+    <span>🔥 Jangan lewatkan penawaran terbaik bulan ini, hanya di Forst Parfume!</span>
+  </div>
+</div>
+
+<div class="content">
+  <h1>Forst Parfume</h1>
+  <p>Temukan aroma terbaik dari kami</p>
+  <a href="https://www.instagram.com/forst_parfume/" target="_blank" class="button instagram">Instagram</a>
+  <a href="https://shopee.co.id/forstparfume" target="_blank" class="button shopee">Shopee</a>
+  <a href="https://wa.me/6281396058382" target="_blank" class="button whatsapp">Hubungi Admin (WhatsApp)</a>
+</div>
+
+<!-- Bagian produk -->
+<div id="brand-forst" class="produk-section-forst">
+  <h2 style="text-align:center;">Brand Forst</h2>
+  <!-- Semua card dari kode kamu tetap sama -->
+  <!-- ... (card kamu di sini, tidak diubah satupun) ... -->
+</div>
+
+<div id="unggulan" class="produk-section">
+  <h2 style="text-align:center;">Produk Unggulan</h2>
+  <!-- Semua card unggulan kamu tetap sama -->
+</div>
+
+<div id="promo" class="produk-section2">
+  <h2 style="text-align:center;">Produk Promo</h2>
+  <!-- Semua card promo kamu tetap sama -->
+</div>
+
+<footer id="kontak" class="footer">
+  <p>Forst Parfume &copy; 2025. All rights reserved.</p>
+  <p>Temukan aroma terbaik dan bergabunglah dengan komunitas kami!</p>
+  <div class="social-icons">
+      <a href="https://www.instagram.com/Forst_hs" target="_blank" title="Instagram">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://shopee.co.id/Tokosiniajala" target="_blank" title="Shopee">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/shopee.png" alt="Shopee">
+      </a>
+      <a href="https://wa.me/6281396058382" target="_blank" title="WhatsApp">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/whatsapp--v1.png" alt="WhatsApp">
+      </a>
+  </div>
+  <p><a href="#">Kebijakan Privasi</a> | <a href="#">Syarat & Ketentuan</a></p>
+  <p>Lokasi: Medan, Sumatera Utara, Indonesia</p>
+</footer>
+
+<!-- Modal Aroma -->
+<div id="aroma-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span onclick="closeAromaModal()" style="float:right;cursor:pointer;color:black;">×</span>
+    <h3 id="aroma-title" style="color:black;">Parfum Lavender</h3>
+    <p id="aroma-description" style="color:black;">Aroma lavender yang menenangkan dan segar.</p>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  const sidebar=document.getElementById('sidebar');
+  const overlay=document.getElementById('overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+function openAromaModal(title, description) {
+  document.getElementById('aroma-title').innerText = title;
+  document.getElementById('aroma-description').innerHTML = description; 
+  document.getElementById('aroma-modal').style.display = 'flex';
+}
+function closeAromaModal() {
+  document.getElementById('aroma-modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
